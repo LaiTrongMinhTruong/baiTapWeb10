@@ -73,10 +73,18 @@ public class JwtService {
     }
 
     public String generateAccessToken(User user) {
-        return generateAccessToken(user, expirationTime);
+        return generateAccessToken(user, null, expirationTime);
+    }
+
+    public String generateAccessToken(User user, String sessionFamilyId) {
+        return generateAccessToken(user, sessionFamilyId, expirationTime);
     }
 
     public String generateAccessToken(User user, long customExpirationMs) {
+        return generateAccessToken(user, null, customExpirationMs);
+    }
+
+    public String generateAccessToken(User user, String sessionFamilyId, long customExpirationMs) {
         Instant now = Instant.now();
         Instant expiry = now.plusMillis(customExpirationMs);
 
@@ -84,7 +92,7 @@ public class JwtService {
                 .type(JOSEObjectType.JWT)
                 .build();
 
-        JWTClaimsSet claimsSet = new JWTClaimsSet.Builder()
+        JWTClaimsSet.Builder claimsBuilder = new JWTClaimsSet.Builder()
                 .issuer(issuer)
                 .subject(user.getEmail())
                 .issueTime(Date.from(now))
@@ -92,10 +100,13 @@ public class JwtService {
                 .jwtID(UUID.randomUUID().toString())
                 .claim("uid", user.getId())
                 .claim("roles", List.of("ROLE_" + user.getRole().name()))
-                .claim(TOKEN_TYPE_CLAIM, ACCESS_TOKEN_TYPE)
-                .build();
+                .claim(TOKEN_TYPE_CLAIM, ACCESS_TOKEN_TYPE);
 
-        SignedJWT signedJWT = new SignedJWT(header, claimsSet);
+        if (sessionFamilyId != null && !sessionFamilyId.isBlank()) {
+            claimsBuilder.claim("sid", sessionFamilyId);
+        }
+
+        SignedJWT signedJWT = new SignedJWT(header, claimsBuilder.build());
         try {
             signedJWT.sign(signer);
             return signedJWT.serialize();
@@ -163,6 +174,11 @@ public class JwtService {
 
     public String extractJti(String token) {
         return parseAndValidate(token).getJWTID();
+    }
+
+    public String extractSessionId(String token) {
+        Object sid = parseAndValidate(token).getClaim("sid");
+        return sid != null ? sid.toString() : null;
     }
 
     public Instant extractExpiration(String token) {

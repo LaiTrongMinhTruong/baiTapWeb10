@@ -19,10 +19,12 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 import vn.iotstar.baitapweb10.exception.TokenRevokedException;
+import vn.iotstar.baitapweb10.repository.RefreshTokenRepository;
 import vn.iotstar.baitapweb10.repository.RevokedAccessTokenRepository;
 import vn.iotstar.baitapweb10.service.JwtService;
 
 import java.io.IOException;
+import java.time.Instant;
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
@@ -30,16 +32,19 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
     private final UserDetailsService userDetailsService;
     private final RevokedAccessTokenRepository revokedAccessTokenRepository;
+    private final RefreshTokenRepository refreshTokenRepository;
     private final HandlerExceptionResolver handlerExceptionResolver;
 
     public JwtAuthenticationFilter(
             JwtService jwtService,
             UserDetailsService userDetailsService,
             RevokedAccessTokenRepository revokedAccessTokenRepository,
+            RefreshTokenRepository refreshTokenRepository,
             @Qualifier("handlerExceptionResolver") HandlerExceptionResolver handlerExceptionResolver) {
         this.jwtService = jwtService;
         this.userDetailsService = userDetailsService;
         this.revokedAccessTokenRepository = revokedAccessTokenRepository;
+        this.refreshTokenRepository = refreshTokenRepository;
         this.handlerExceptionResolver = handlerExceptionResolver;
     }
 
@@ -62,6 +67,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             if (revokedAccessTokenRepository.existsByJti(jti)) {
                 throw new TokenRevokedException("Access token đã bị thu hồi. Vui lòng đăng nhập lại.");
+            }
+
+            final Object sidClaim = claims.getClaim("sid");
+            if (sidClaim != null && !sidClaim.toString().isBlank()) {
+                boolean sessionActive = refreshTokenRepository
+                        .existsByFamilyIdAndRevokedAtIsNullAndExpiresAtAfter(sidClaim.toString(), Instant.now());
+                if (!sessionActive) {
+                    throw new TokenRevokedException("Phiên đăng nhập đã bị thu hồi hoặc hết hạn. Vui lòng đăng nhập lại.");
+                }
             }
 
             final String userEmail = claims.getSubject();

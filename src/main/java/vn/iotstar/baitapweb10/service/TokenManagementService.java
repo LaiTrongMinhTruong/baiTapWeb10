@@ -88,7 +88,7 @@ public class TokenManagementService {
         existing.setLastUsedAt(now);
         refreshTokenRepository.save(existing);
 
-        String newAccessToken = jwtService.generateAccessToken(user);
+        String newAccessToken = jwtService.generateAccessToken(user, existing.getFamilyId());
         return new RotatedTokens(user, newAccessToken, jwtService.getExpirationTime(), replacement.rawToken());
     }
 
@@ -138,10 +138,7 @@ public class TokenManagementService {
     }
 
     @Transactional(readOnly = true)
-    public List<SessionResponse> listActiveSessions(Long userId, String currentRawRefreshToken) {
-        String currentHash = (currentRawRefreshToken != null && !currentRawRefreshToken.isBlank())
-                ? HashUtil.sha256Hex(currentRawRefreshToken)
-                : null;
+    public List<SessionResponse> listActiveSessions(Long userId, String currentSessionFamilyId) {
         Instant now = Instant.now();
         return refreshTokenRepository.findActiveByUserId(userId, now).stream()
                 .map(rt -> new SessionResponse(
@@ -151,7 +148,7 @@ public class TokenManagementService {
                         rt.getIssuedAt(),
                         rt.getLastUsedAt(),
                         rt.getExpiresAt(),
-                        currentHash != null && HashUtil.constantTimeEquals(rt.getTokenHash(), currentHash)
+                        currentSessionFamilyId != null && currentSessionFamilyId.equals(rt.getFamilyId())
                 ))
                 .toList();
     }

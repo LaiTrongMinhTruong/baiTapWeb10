@@ -29,6 +29,12 @@ public interface RefreshTokenRepository extends JpaRepository<RefreshToken, Long
 
     long countByUserIdAndRevokedAtIsNullAndExpiresAtAfter(Long userId, Instant now);
 
+    boolean existsByFamilyIdAndRevokedAtIsNullAndExpiresAtAfter(String familyId, Instant now);
+
+    long countByRevokedAtIsNullAndExpiresAtAfter(Instant now);
+
+    long countByRevokedAtIsNotNull();
+
     @Modifying
     @Query("""
             UPDATE RefreshToken rt
