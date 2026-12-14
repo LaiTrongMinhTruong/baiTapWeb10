@@ -1,0 +1,24 @@
+# ===================================================================
+# Sao chép file này thành application-local.properties và điền giá trị thật.
+# File application-local.properties đã nằm trong .gitignore.
+# ===================================================================
+
+# MySQL
+spring.datasource.url=jdbc:mysql://localhost:3306/baitapweb10?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
+spring.datasource.username=root
+spring.datasource.password=your_password
+
+# JWT Secret Key (ít nhất 256-bit / 32 byte, khuyến nghị chuỗi Hex 64 ký tự hoặc Base64 >= 44 ký tự)
+security.jwt.secret-key=replace_with_a_strong_256bit_secret_key_at_least_32_bytes_long_0000
+
+# SMTP (ví dụ Gmail App Password)
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=your_email@gmail.com
+spring.mail.password=your_app_password
+app.mail.from-name=Vaulta
+
+# Cloudinary
+app.cloudinary.cloud-name=your_cloud_name
+app.cloudinary.api-key=your_api_key
+app.cloudinary.api-secret=your_api_secret

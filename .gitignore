@@ -1,0 +1,14 @@
+# Kế hoạch nội bộ cho agent (chứa thông tin cục bộ)
+PLAN.md
+
+# Cấu hình bí mật
+src/main/resources/application-local.properties
+
+# Build / IDE
+target/
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.log
