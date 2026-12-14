@@ -93,11 +93,11 @@ async function loadUsers(page) {
                   : '<span class="badge badge-warning">Chưa xác thực</span>'}
               </div>
             </td>
-            <td><strong>${u.activeSessions}</strong> phiên</td>
+            <td><strong>${u.activeSessionsCount ?? 0}</strong> phiên</td>
             <td>${Vaulta.formatDateTime(u.createdAt)}</td>
             <td style="text-align:right;white-space:nowrap;">
               <div style="display:inline-flex;gap:6px;">
-                ${u.activeSessions > 0 ? `
+                ${(u.activeSessionsCount ?? 0) > 0 ? `
                   <button type="button" class="btn btn-secondary btn-sm"
                           data-revoke-user="${u.id}" data-user-email="${Vaulta.escapeHtml(u.email)}">
                     Thu hồi phiên

@@ -93,7 +93,7 @@ window.Vaulta = (() => {
     if (!res.ok) {
       const err = new Error(payload?.message || 'Đã xảy ra lỗi khi xử lý yêu cầu.');
       err.status = res.status;
-      err.code = payload?.error || 'REQUEST_FAILED';
+      err.code = payload?.code || payload?.error || 'REQUEST_FAILED';
       err.fieldErrors = payload?.fieldErrors || null;
       err.payload = payload;
       throw err;
