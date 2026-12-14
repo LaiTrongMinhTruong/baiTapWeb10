@@ -15,6 +15,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     boolean existsByEmailIgnoreCase(String email);
 
+    long countByLockedTrue();
+
     @Query("""
             SELECT u FROM User u
             WHERE (:keyword IS NULL OR :keyword = ''
