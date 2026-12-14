@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Bảo mật & Thiết bị')}"></head>
+<body>
+<div class="app-shell">
+  <header th:replace="~{fragments/layout :: topbar(${activeNav})}"></header>
+
+  <main class="main-container">
+    <div id="security-loader" class="page-loader">
+      <span class="spinner"></span>
+      <span>Đang tải danh sách thiết bị...</span>
+    </div>
+
+    <div id="security-content" class="hidden">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Bảo mật &amp; Phiên đăng nhập</h1>
+          <p class="page-desc">Kiểm tra các thiết bị đang truy cập tài khoản và thu hồi ngay phiên không còn sử dụng.</p>
+        </div>
+        <button type="button" id="logout-all-btn" class="btn btn-danger-outline">
+          Đăng xuất tất cả thiết bị
+        </button>
+      </div>
+
+      <section class="card" aria-labelledby="active-sessions-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="active-sessions-heading" class="card-title">Thiết bị đang đăng nhập</h2>
+            <p class="card-subtitle" id="sessions-count-label">Đang tải...</p>
+          </div>
+          <button type="button" id="refresh-sessions-btn" class="btn btn-secondary btn-sm">Làm mới</button>
+        </div>
+
+        <div id="sessions-list"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div th:replace="~{fragments/layout :: overlays}"></div>
+<script th:src="@{/js/security.js}"></script>
+</body>
+</html>

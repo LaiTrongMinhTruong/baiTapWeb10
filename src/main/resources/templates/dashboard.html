@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tổng quan')}"></head>
+<body>
+<div class="app-shell">
+  <header th:replace="~{fragments/layout :: topbar(${activeNav})}"></header>
+
+  <main class="main-container">
+    <div id="dashboard-loader" class="page-loader">
+      <span class="spinner"></span>
+      <span>Đang tải dữ liệu tài khoản...</span>
+    </div>
+
+    <div id="dashboard-content" class="hidden">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" id="welcome-title">Xin chào</h1>
+          <p class="page-desc">Theo dõi trạng thái tài khoản, hồ sơ cá nhân và các thiết bị đang đăng nhập.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="/profile" class="btn btn-secondary">Cập nhật hồ sơ</a>
+          <a href="/security" class="btn btn-primary">Quản lý thiết bị</a>
+        </div>
+      </div>
+
+      <section class="grid-3" style="margin-bottom:24px;" aria-label="Thông tin nhanh">
+        <div class="stat-card">
+          <div class="stat-label">Trạng thái xác thực</div>
+          <div id="stat-verified" style="margin-top:6px;">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Thiết bị đang đăng nhập</div>
+          <div class="stat-value" id="stat-sessions">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Vai trò tài khoản</div>
+          <div id="stat-role" style="margin-top:6px;">—</div>
+        </div>
+      </section>
+
+      <div class="grid-2">
+        <section class="card" aria-labelledby="account-summary-heading">
+          <div class="card-header">
+            <div>
+              <h2 id="account-summary-heading" class="card-title">Thông tin tài khoản</h2>
+              <p class="card-subtitle">Chi tiết định danh của bạn trên Vaulta.</p>
+            </div>
+            <a href="/profile" class="btn btn-ghost btn-sm">Chỉnh sửa</a>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
+            <div class="avatar avatar-lg" id="dash-avatar">U</div>
+            <div>
+              <div id="dash-fullname" style="font-size:17px;font-weight:700;">—</div>
+              <div id="dash-email" style="font-size:14px;color:var(--text-muted);">—</div>
+              <div id="dash-phone" style="font-size:13.5px;color:var(--text-secondary);margin-top:3px;">—</div>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--text-secondary);">
+            <span>Ngày tham gia</span>
+            <strong id="dash-created-at" style="color:var(--text);">—</strong>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="recent-sessions-heading">
+          <div class="card-header">
+            <div>
+              <h2 id="recent-sessions-heading" class="card-title">Phiên đăng nhập gần đây</h2>
+              <p class="card-subtitle">Các thiết bị hiện đang giữ phiên truy cập tài khoản này.</p>
+            </div>
+            <a href="/security" class="btn btn-ghost btn-sm">Xem tất cả</a>
+          </div>
+          <div id="dash-sessions-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div th:replace="~{fragments/layout :: overlays}"></div>
+<script th:src="@{/js/dashboard.js}"></script>
+</body>
+</html>
