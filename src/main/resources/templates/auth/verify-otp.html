@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Xác thực email')}"></head>
+<body>
+<main class="auth-page">
+  <section class="auth-card" aria-labelledby="verify-heading">
+    <div class="auth-header">
+      <a class="brand" href="/login">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>Vaulta</span>
+      </a>
+      <h1 id="verify-heading" class="auth-title">Xác thực địa chỉ email</h1>
+      <p class="auth-subtitle">Nhập mã OTP gồm 6 chữ số đã được gửi tới hộp thư của bạn để kích hoạt tài khoản.</p>
+    </div>
+
+    <form id="verify-otp-form" novalidate>
+      <div class="form-alert" data-form-alert role="alert"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="otp-email">Địa chỉ email</label>
+        <input id="otp-email" name="email" type="email" class="form-control"
+               th:value="${email}" placeholder="ten@congty.vn" required>
+        <div class="field-error" data-error-for="email"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="otp-code">Mã xác thực OTP (6 chữ số)</label>
+        <input id="otp-code" name="otp" type="text" inputmode="numeric" maxlength="6"
+               class="form-control otp-input" placeholder="000000" autocomplete="one-time-code" required>
+        <div class="form-hint">Mã có hiệu lực trong 5 phút và tối đa 5 lần nhập sai.</div>
+        <div class="field-error" data-error-for="otp"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Xác thực tài khoản</button>
+
+      <div style="margin-top:12px;">
+        <button type="button" id="resend-otp-btn" class="btn btn-secondary btn-block">Gửi lại mã OTP</button>
+      </div>
+    </form>
+
+    <div class="auth-footer">
+      <a href="/login" style="font-weight:600;">Quay lại trang đăng nhập</a>
+    </div>
+  </section>
+</main>
+
+<div th:replace="~{fragments/layout :: overlays}"></div>
+<script th:src="@{/js/auth.js}"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Đăng ký tài khoản')}"></head>
+<body>
+<main class="auth-page">
+  <section class="auth-card" aria-labelledby="register-heading">
+    <div class="auth-header">
+      <a class="brand" href="/login">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>Vaulta</span>
+      </a>
+      <h1 id="register-heading" class="auth-title">Tạo tài khoản mới</h1>
+      <p class="auth-subtitle">Đăng ký để quản lý hồ sơ và kiểm soát các phiên đăng nhập an toàn.</p>
+    </div>
+
+    <form id="register-form" novalidate>
+      <div class="form-alert" data-form-alert role="alert"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="reg-fullname">Họ và tên</label>
+        <input id="reg-fullname" name="fullName" type="text" class="form-control"
+               autocomplete="name" placeholder="Nguyễn Văn An" required>
+        <div class="field-error" data-error-for="fullName"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="reg-email">Địa chỉ email</label>
+        <input id="reg-email" name="email" type="email" class="form-control"
+               autocomplete="email" placeholder="ten@congty.vn" required>
+        <div class="field-error" data-error-for="email"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="reg-password">Mật khẩu</label>
+        <input id="reg-password" name="password" type="password" class="form-control"
+               autocomplete="new-password" placeholder="Tối thiểu 8 ký tự" required>
+        <div class="form-hint">Nên kết hợp chữ hoa, chữ thường, chữ số và ký tự đặc biệt.</div>
+        <div class="field-error" data-error-for="password"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="reg-confirm">Xác nhận mật khẩu</label>
+        <input id="reg-confirm" name="confirmPassword" type="password" class="form-control"
+               autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
+        <div class="field-error" data-error-for="confirmPassword"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Đăng ký &amp; gửi mã OTP</button>
+    </form>
+
+    <div class="auth-footer">
+      Đã có tài khoản? <a href="/login" style="font-weight:600;">Đăng nhập ngay</a>
+    </div>
+  </section>
+</main>
+
+<div th:replace="~{fragments/layout :: overlays}"></div>
+<script th:src="@{/js/auth.js}"></script>
+</body>
+</html>

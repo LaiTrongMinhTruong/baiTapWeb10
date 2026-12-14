@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Đăng nhập')}"></head>
+<body>
+<main class="auth-page">
+  <section class="auth-card" aria-labelledby="login-heading">
+    <div class="auth-header">
+      <a class="brand" href="/login">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>Vaulta</span>
+      </a>
+      <h1 id="login-heading" class="auth-title">Đăng nhập tài khoản</h1>
+      <p class="auth-subtitle">Truy cập không gian quản lý tài khoản và bảo mật thiết bị của bạn.</p>
+    </div>
+
+    <form id="login-form" novalidate>
+      <div class="form-alert" data-form-alert role="alert"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="login-email">Địa chỉ email</label>
+        <input id="login-email" name="email" type="email" class="form-control"
+               autocomplete="email" placeholder="ten@congty.vn" required>
+        <div class="field-error" data-error-for="email"></div>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label-row">
+          <label class="form-label" for="login-password">Mật khẩu</label>
+          <a href="/forgot-password" style="font-size:13px;font-weight:500;">Quên mật khẩu?</a>
+        </div>
+        <input id="login-password" name="password" type="password" class="form-control"
+               autocomplete="current-password" placeholder="Nhập mật khẩu của bạn" required>
+        <div class="field-error" data-error-for="password"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
+    </form>
+
+    <div class="auth-footer">
+      Chưa có tài khoản? <a href="/register" style="font-weight:600;">Tạo tài khoản mới</a>
+    </div>
+  </section>
+</main>
+
+<div th:replace="~{fragments/layout :: overlays}"></div>
+<script th:src="@{/js/auth.js}"></script>
+</body>
+</html>

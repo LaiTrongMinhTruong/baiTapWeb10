@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Lỗi hệ thống')}"></head>
+<body>
+<main class="auth-page">
+  <section class="error-card">
+    <div class="error-code" style="color:var(--danger);">500</div>
+    <h1 class="error-title">Đã xảy ra sự cố hệ thống</h1>
+    <p class="error-desc">Hệ thống tạm thời không thể xử lý yêu cầu của bạn. Vui lòng thử tải lại trang sau ít phút.</p>
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+      <a href="/" class="btn btn-primary">Về trang chủ</a>
+      <button type="button" class="btn btn-secondary" onclick="window.location.reload()">Tải lại trang</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${title} + ' — Vaulta'">Vaulta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<header class="topbar" th:fragment="topbar(activeNav)">
+  <div class="topbar-inner">
+    <div style="display:flex;align-items:center;gap:20px;">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>Vaulta</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="/" class="nav-link" th:classappend="${activeNav == 'dashboard'} ? ' active'">Tổng quan</a>
+        <a href="/profile" class="nav-link" th:classappend="${activeNav == 'profile'} ? ' active'">Hồ sơ</a>
+        <a href="/security" class="nav-link" th:classappend="${activeNav == 'security'} ? ' active'">Bảo mật &amp; Thiết bị</a>
+        <a href="/admin/users" class="nav-link hidden" data-admin-only th:classappend="${activeNav == 'admin-users'} ? ' active'">Người dùng</a>
+        <a href="/admin/tokens" class="nav-link hidden" data-admin-only th:classappend="${activeNav == 'admin-tokens'} ? ' active'">Quản lý phiên</a>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <a href="/profile" class="user-chip" aria-label="Xem hồ sơ cá nhân">
+        <span class="avatar" data-user-avatar>U</span>
+        <span class="user-chip-name" data-user-name>Tài khoản</span>
+      </a>
+      <button type="button" class="btn btn-secondary btn-sm" data-logout-btn>Đăng xuất</button>
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Mở menu điều hướng">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-drawer" class="mobile-drawer">
+    <nav class="nav-links" aria-label="Điều hướng di động">
+      <a href="/" class="nav-link" th:classappend="${activeNav == 'dashboard'} ? ' active'">Tổng quan</a>
+      <a href="/profile" class="nav-link" th:classappend="${activeNav == 'profile'} ? ' active'">Hồ sơ</a>
+      <a href="/security" class="nav-link" th:classappend="${activeNav == 'security'} ? ' active'">Bảo mật &amp; Thiết bị</a>
+      <a href="/admin/users" class="nav-link hidden" data-admin-only th:classappend="${activeNav == 'admin-users'} ? ' active'">Quản lý người dùng</a>
+      <a href="/admin/tokens" class="nav-link hidden" data-admin-only th:classappend="${activeNav == 'admin-tokens'} ? ' active'">Quản lý phiên hệ thống</a>
+    </nav>
+  </div>
+</header>
+
+<div th:fragment="overlays">
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-dialog">
+      <h3 id="confirm-modal-title" class="modal-title" data-modal-title>Xác nhận</h3>
+      <p class="modal-message" data-modal-message></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-modal-cancel>Hủy</button>
+        <button type="button" class="btn btn-danger btn-sm" data-modal-confirm>Xác nhận</button>
+      </div>
+    </div>
+  </div>
+  <script th:src="@{/js/api.js}"></script>
+</div>
+
+</body>
+</html>
