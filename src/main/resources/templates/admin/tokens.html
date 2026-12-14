@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Quản lý phiên hệ thống')}"></head>
+<body>
+<div class="app-shell">
+  <header th:replace="~{fragments/layout :: topbar(${activeNav})}"></header>
+
+  <main class="main-container">
+    <div id="tokens-loader" class="page-loader">
+      <span class="spinner"></span>
+      <span>Đang tải danh sách phiên hệ thống...</span>
+    </div>
+
+    <div id="tokens-content" class="hidden">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Quản lý phiên &amp; Token</h1>
+          <p class="page-desc">Giám sát toàn bộ refresh token trong cơ sở dữ liệu, trạng thái xoay vòng và thu hồi kịp thời.</p>
+        </div>
+        <a href="/admin/users" class="btn btn-secondary">Quản lý người dùng</a>
+      </div>
+
+      <section class="card">
+        <div class="table-toolbar">
+          <form id="token-filter-form" class="toolbar-group" style="flex:1;">
+            <input type="search" id="token-search-input" class="form-control"
+                   placeholder="Lọc theo email hoặc họ tên..." aria-label="Tìm theo người dùng"
+                   style="max-width:300px;">
+            <select id="token-status-select" class="form-control" aria-label="Lọc theo trạng thái" style="width:auto;min-width:170px;">
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="ACTIVE">Đang hoạt động</option>
+              <option value="REVOKED">Đã thu hồi</option>
+              <option value="EXPIRED">Đã hết hạn</option>
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm" style="height:42px;">Lọc</button>
+          </form>
+          <button type="button" id="refresh-tokens-btn" class="btn btn-secondary btn-sm" style="height:42px;">Làm mới</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+            <tr>
+              <th>ID</th>
+              <th>Người dùng</th>
+              <th>Thiết bị &amp; IP</th>
+              <th>Thời gian</th>
+              <th>Trạng thái / Lý do</th>
+              <th style="text-align:right;">Thao tác</th>
+            </tr>
+            </thead>
+            <tbody id="tokens-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <div id="tokens-pagination-info"></div>
+          <div class="pagination-actions">
+            <button type="button" id="tokens-prev-btn" class="btn btn-secondary btn-sm">Trang trước</button>
+            <button type="button" id="tokens-next-btn" class="btn btn-secondary btn-sm">Trang sau</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div th:replace="~{fragments/layout :: overlays}"></div>
+<script th:src="@{/js/admin-tokens.js}"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Quản lý người dùng')}"></head>
+<body>
+<div class="app-shell">
+  <header th:replace="~{fragments/layout :: topbar(${activeNav})}"></header>
+
+  <main class="main-container">
+    <div id="admin-loader" class="page-loader">
+      <span class="spinner"></span>
+      <span>Đang tải dữ liệu quản trị...</span>
+    </div>
+
+    <div id="admin-content" class="hidden">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Quản lý người dùng</h1>
+          <p class="page-desc">Theo dõi danh sách tài khoản, khóa hoặc mở khóa quyền truy cập và thu hồi phiên đăng nhập.</p>
+        </div>
+        <a href="/admin/tokens" class="btn btn-secondary">Xem toàn bộ phiên hệ thống</a>
+      </div>
+
+      <section class="grid-4" style="margin-bottom:24px;" aria-label="Thống kê hệ thống">
+        <div class="stat-card">
+          <div class="stat-label">Tổng người dùng</div>
+          <div class="stat-value" id="stat-total-users">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tài khoản đang khóa</div>
+          <div class="stat-value" id="stat-locked-users" style="color:var(--danger);">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Phiên đang hoạt động</div>
+          <div class="stat-value" id="stat-active-tokens" style="color:var(--primary);">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Token đã thu hồi</div>
+          <div class="stat-value" id="stat-revoked-tokens">0</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="table-toolbar">
+          <form id="user-search-form" class="toolbar-group" style="flex:1;max-width:460px;">
+            <input type="search" id="user-search-input" class="form-control"
+                   placeholder="Tìm theo họ tên hoặc địa chỉ email..." aria-label="Tìm kiếm người dùng"
+                   style="flex:1;min-width:200px;">
+            <button type="submit" class="btn btn-primary btn-sm" style="height:42px;">Tìm kiếm</button>
+          </form>
+          <button type="button" id="refresh-users-btn" class="btn btn-secondary btn-sm" style="height:42px;">Làm mới</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+            <tr>
+              <th>Người dùng</th>
+              <th>Vai trò</th>
+              <th>Trạng thái</th>
+              <th>Phiên hoạt động</th>
+              <th>Ngày tạo</th>
+              <th style="text-align:right;">Thao tác</th>
+            </tr>
+            </thead>
+            <tbody id="users-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <div id="users-pagination-info"></div>
+          <div class="pagination-actions">
+            <button type="button" id="users-prev-btn" class="btn btn-secondary btn-sm">Trang trước</button>
+            <button type="button" id="users-next-btn" class="btn btn-secondary btn-sm">Trang sau</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div th:replace="~{fragments/layout :: overlays}"></div>
+<script th:src="@{/js/admin-users.js}"></script>
+</body>
+</html>
