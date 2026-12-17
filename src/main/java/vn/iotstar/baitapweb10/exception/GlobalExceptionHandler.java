@@ -14,6 +14,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 import vn.iotstar.baitapweb10.dto.ApiErrorResponse;
 
 import java.util.LinkedHashMap;
@@ -114,6 +115,14 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(ApiErrorResponse.of(400, "FILE_TOO_LARGE",
                         "Kích thước tệp vượt quá giới hạn cho phép (tối đa 5MB).", request.getRequestURI()));
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ApiErrorResponse> handleNoResourceFound(
+            NoResourceFoundException ex, HttpServletRequest request) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(ApiErrorResponse.of(404, "NOT_FOUND",
+                        "Không tìm thấy tài nguyên yêu cầu.", request.getRequestURI()));
     }
 
     @ExceptionHandler(Exception.class)

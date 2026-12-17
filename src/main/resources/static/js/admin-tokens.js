@@ -112,6 +112,11 @@ async function loadTokens(page) {
     document.getElementById('tokens-prev-btn').disabled = data.first;
     document.getElementById('tokens-next-btn').disabled = data.last;
   } catch (err) {
+    if (err.status === 401) {
+      Vaulta.clearSession();
+      window.location.replace('/login');
+      return;
+    }
     Vaulta.showToast(err.message, 'danger');
   }
 }
@@ -134,6 +139,11 @@ async function handleRevokeToken(btn) {
     Vaulta.showToast(`Đã thu hồi token #${tokenId}.`, 'success');
     await loadTokens(tokenPage);
   } catch (err) {
+    if (err.status === 401) {
+      Vaulta.clearSession();
+      window.location.replace('/login');
+      return;
+    }
     Vaulta.showToast(err.message, 'danger');
     Vaulta.setButtonLoading(btn, false);
   }

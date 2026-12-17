@@ -1,7 +1,7 @@
 # Báo cáo kiểm thử — Vaulta
 
-Ngày kiểm thử: 2026-12-14  
-Môi trường: JDK 21, Spring Boot 3.4.5, Spring Security 6, MySQL 8 (`baitapweb10`), cổng `8005`.
+Ngày kiểm thử: 2026-12-17  
+Môi trường: JDK 21, Spring Boot 3.4.5, Spring Security 6, MySQL 8 (`baitapweb10`), cổng `8005`, Chrome DevTools trực tiếp (kèm hộp thư Gmail thật).
 
 ---
 
@@ -56,4 +56,13 @@ Kết quả: **BUILD SUCCESS — 12/12 bài test vượt qua (0 lỗi, 0 bỏ qu
   - `03-forgot-password.png` — Trang khôi phục mật khẩu
   - `08-error-404.png` — Trang lỗi 404 thiết kế riêng
   - `09-mobile-login.png` — Giao diện di động (`375x812`)
-- Lưu ý: Phiên kiểm thử tương tác trực tiếp qua Chrome DevTools (cổng 9222) không thể kết nối do trình duyệt Chrome trên máy chưa bật remote debugging; toàn bộ luồng xác thực, cookie, xoay vòng/thu hồi token, SMTP và Cloudinary đã được kiểm chứng trực tiếp trên ứng dụng chạy thật kết hợp với 12 bài test tự động và ảnh chụp Chrome headless.
+- **Kết quả kiểm thử tương tác trực tiếp trên Chrome (2026-12-17):**
+  - **Mục B (Đăng ký & OTP Gmail thật):** Đã kiểm thử form `/register` (validation sai email/mật khẩu yếu/không khớp), đăng ký email thật nhận OTP 6 số (`189711`) tại Gmail với email HTML tiếng Việt có dấu, thử nhập sai OTP báo còn 4 lần thử, nhập đúng OTP kích hoạt thành công, đăng ký trùng email trả HTTP 409.
+  - **Mục E (Quên mật khẩu):** Gửi OTP khôi phục về Gmail (`715158`), đặt mật khẩu mới thành công, mật khẩu cũ bị từ chối, đăng nhập mật khẩu mới thành công, dùng lại OTP đã tiêu thụ bị từ chối (HTTP 400).
+  - **Mục C & D (Đăng nhập, JWT, Refresh/Revoke, Admin):** Kiểm thử đủ lỗi 401 (sai mật khẩu), 403 (tài khoản khóa & chưa xác thực), cookie `vaulta_rt` (`HttpOnly; SameSite=Strict; Path=/auth`), xoay vòng khi tải lại trang (F5), từ chối JWT bị sửa 1 ký tự (401), phát hiện tái sử dụng (`REUSE_DETECTED`), thu hồi phiên thiết bị thứ 2 (`DELETE /api/sessions/{id}`), `POST /auth/logout-all`, `POST /auth/logout` blacklist `jti`, và quản trị `/admin/users` (tìm kiếm, khóa/mở khóa), `/admin/tokens` (lọc trạng thái, thu hồi token). Kiểm tra trực tiếp MySQL xác nhận đầy đủ các trạng thái trong `refresh_tokens` và `revoked_access_tokens`.
+  - **Mục F (Hồ sơ & Cloudinary):** Cập nhật SĐT trên `/profile` lưu thành công; từ chối tệp không phải ảnh (`PLAN.md` → HTTP 400 `INVALID_FILE_TYPE`); upload PNG thật trả HTTP 200 với URL Cloudinary `https://res.cloudinary.com/.../vaulta/avatars/user_2_*.png` hiển thị đồng bộ ở `/profile` và navbar.
+  - **Mục G (Giao diện 3 kích thước & trang lỗi):** Kiểm tra trực quan Desktop (`1440x900`), Tablet (`768x1024`), Mobile (`375x812`) trên `/`, `/profile`, `/security`, `/login`, `/register` — không vỡ layout, không tràn ngang, không placeholder/chữ thừa; các trang `/error/401`, `/error/403`, `/error/404` hiển thị đẹp.
+  - **Các lỗi nhỏ phát hiện trong quá trình kiểm thử đã được sửa và kiểm chứng lại (PASS):**
+    1. Bổ sung `static/favicon.ico` và xử lý `NoResourceFoundException` (404) trong `GlobalExceptionHandler` → `GET /favicon.ico` trả **HTTP 200**, không còn lỗi 500 trên Console/Network.
+    2. Cập nhật `SecurityErrorHandlers` để yêu cầu HTML tới đường dẫn không tồn tại (vd `/khong-ton-tai`) chuyển hướng sang trang thiết kế riêng `/error/404` (giữ nguyên JSON 401 cho các endpoint API).
+    3. Cập nhật `static/js/admin-tokens.js` tự động xóa phiên và chuyển về `/login` ngay khi Admin tự thu hồi phiên hiện tại của chính mình.

@@ -26,6 +26,10 @@ public class SecurityErrorHandlers implements AuthenticationEntryPoint, AccessDe
             HttpServletRequest request,
             HttpServletResponse response,
             AuthenticationException authException) throws IOException {
+        if (isBrowserHtmlPageRequest(request)) {
+            response.sendRedirect(request.getContextPath() + "/error/404");
+            return;
+        }
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
@@ -36,6 +40,19 @@ public class SecurityErrorHandlers implements AuthenticationEntryPoint, AccessDe
                 request.getRequestURI()
         );
         objectMapper.writeValue(response.getWriter(), body);
+    }
+
+    private boolean isBrowserHtmlPageRequest(HttpServletRequest request) {
+        String uri = request.getRequestURI();
+        if (uri == null || uri.startsWith("/api/") || uri.startsWith("/auth/") || uri.equals("/users") || uri.startsWith("/users/")) {
+            return false;
+        }
+        String requestedWith = request.getHeader("X-Requested-With");
+        if ("XMLHttpRequest".equalsIgnoreCase(requestedWith)) {
+            return false;
+        }
+        String accept = request.getHeader("Accept");
+        return accept != null && accept.contains(MediaType.TEXT_HTML_VALUE);
     }
 
     @Override
